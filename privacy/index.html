@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy | DataObs</title>
+  <meta name="description" content="How DataObs handles enquiry form data: what is collected, why, how long it is kept, and how to request access or deletion.">
+  <link rel="canonical" href="https://www.dataobs.co.uk/privacy/">
+  <meta property="og:title" content="Privacy | DataObs">
+  <meta property="og:description" content="How DataObs handles enquiry form data and what the site stores in your browser.">
+  <meta property="og:image" content="https://www.dataobs.co.uk/assets/og-image.png">
+  <meta property="og:url" content="https://www.dataobs.co.uk/privacy/">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b0f19">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=cabinet-grotesk@500,700,800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('dataobs-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="container-wide header-inner">
+      <a class="brand" href="/" aria-label="DataObs home">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <rect x="8" y="10" width="48" height="44" rx="12" stroke="currentColor" stroke-width="4"/>
+          <path d="M22 40V24" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <path d="M32 40V18" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <path d="M42 40V29" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <path d="M18 46C23 41 28 38.5 33 38.5C38 38.5 43 34.5 46 30" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-copy">
+          <strong>DataObs</strong>
+          <span>Data observability and Elasticsearch</span>
+        </span>
+      </a>
+      <nav class="desktop-nav page-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/product/">Product</a>
+        <a href="/elasticsearch-consultancy/">Elasticsearch</a>
+        <a href="/observability-consultancy/">Observability</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <div class="header-cta">
+        <button class="chip-btn" data-theme-toggle aria-label="Switch theme"></button>
+        <a class="btn btn-primary" href="/contact/">Talk to us</a>
+        <button class="menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+      <div class="mini-nav" id="mobile-nav">
+        <nav aria-label="Mobile">
+          <a href="/">Home</a>
+          <a href="/product/">Product</a>
+          <a href="/elasticsearch-consultancy/">Elasticsearch</a>
+          <a href="/observability-consultancy/">Observability</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="container-wide">
+        <div class="hero-copy">
+          <span class="eyebrow">Privacy</span>
+          <h1>Privacy</h1>
+          <p>This page explains what happens to the details you send us through the enquiry form.</p>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container-wide">
+        <h2>What we collect</h2>
+        <p>The enquiry form collects your name, work email, organization, topic and message.</p>
+        <h2>Why we collect it</h2>
+        <p>We use these details only to reply to your enquiry.</p>
+        <h2>How long we keep it</h2>
+        <p>We keep your details only as long as needed to handle your enquiry.</p>
+        <h2>Who receives it</h2>
+        <p>A form-service provider receives the form data on our behalf. We will name the provider here once it is configured. Until then, enquiries are sent by email using the mailto link to <a href="mailto:hello@dataobs.co.uk">hello@dataobs.co.uk</a>.</p>
+        <h2>Cookies, analytics and storage</h2>
+        <p>This site sets no cookies and runs no analytics by default. It uses browser localStorage only to remember your theme preference (light or dark).</p>
+        <h2>Access and deletion requests</h2>
+        <p>To ask for a copy of your details or to have them deleted, email <a href="mailto:hello@dataobs.co.uk">hello@dataobs.co.uk</a>.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container-wide footer-inner">
+      <div>DataObs: Elasticsearch-native data observability, with Elasticsearch and observability consultancy.</div>
+      <nav aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/product/">Product</a>
+        <a href="/elasticsearch-consultancy/">Elasticsearch</a>
+        <a href="/observability-consultancy/">Observability</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="https://github.com/Jagadeeshck/DataObs" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/assets/site.js"></script>
+</body>
+</html>

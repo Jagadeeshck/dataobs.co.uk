@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://dataobs.co.uk/sitemap.xml
+
+Sitemap: https://www.dataobs.co.uk/sitemap.xml

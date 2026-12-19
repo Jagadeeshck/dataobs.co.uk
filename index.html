@@ -1,195 +1,199 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en-GB">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DataObs | Elasticsearch-native Data Observability Platform</title>
-  <meta name="description" content="DataObs is an Elasticsearch-native data observability platform. Monitor pipelines, ensure data quality, trace lineage, govern AI agents, and understand business impact — powered by OpenTelemetry and OpenLineage.">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DataObs | Elasticsearch-native data observability and consultancy</title>
+  <meta name="description" content="DataObs is an Elasticsearch-native data observability product in active development, with Elasticsearch consultancy and observability consultancy for teams who want help.">
+  <link rel="canonical" href="https://www.dataobs.co.uk/">
+  <meta property="og:title" content="DataObs | Elasticsearch-native data observability and consultancy">
+  <meta property="og:description" content="An Elasticsearch-native data observability product in active development, with Elasticsearch and observability consultancy.">
+  <meta property="og:image" content="https://www.dataobs.co.uk/assets/og-image.png">
+  <meta property="og:url" content="https://www.dataobs.co.uk/">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0ea5c6">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=cabinet-grotesk@500,700,800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('dataobs-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "DataObs",
+    "url": "https://www.dataobs.co.uk/",
+    "email": "hello@dataobs.co.uk",
+    "sameAs": ["https://github.com/Jagadeeshck/DataObs"]
+  }
+  </script>
 </head>
 <body>
-<header class="site-header">
-  <a class="brand" href="index.html"><img src="assets/dataobs-mark.svg" alt="DataObs logo"><span>DataObs</span></a>
-  <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">☰</button>
-  <nav id="site-nav" class="site-nav">
-    <a href="index.html" class="active">Home</a>
-    <a href="product.html">Product</a>
-    <a href="how-we-work.html">How we work</a>
-    <a href="otel-config-generator.html">OTel Config Tool</a>
-    <a href="services.html">Services</a>
-    <a href="agentguard.html">AgentGuard</a>
-    <a href="contact.html">Contact</a>
-    <a href="https://github.com/sponsors/Jagadeeshck" class="sponsor-btn" target="_blank" rel="noopener">Sponsor</a>
-  </nav>
-  <div class="header-actions">
-    <button id="themeToggle" class="ghost-btn" aria-label="Toggle theme">◐</button>
-    <a class="btn" href="https://github.com/Jagadeeshck/DataObs" target="_blank" rel="noopener">GitHub</a>
-    <a class="btn" href="contact.html">Book a review</a>
-  </div>
-</header>
-<main>
-  <section class="hero section">
-    <div>
-      <p class="eyebrow">Elasticsearch-native · OpenTelemetry · OpenLineage</p>
-      <h1>Data observability that runs on the stack you already trust</h1>
-      <p>DataObs is an Elasticsearch-native platform for data, pipeline, and AI observability. Detect quality issues, understand lineage and blast radius, monitor streams, and govern autonomous agents — all with search-first investigation in Kibana and a dedicated operational console.</p>
-      <div class="hero-cta">
-        <a class="btn" href="product.html">Explore the product</a>
-        <a class="btn btn-secondary" href="https://github.com/Jagadeeshck/DataObs" target="_blank" rel="noopener">View on GitHub</a>
-        <a class="btn btn-secondary" href="contact.html">Book a free review</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="container-wide header-inner">
+      <a class="brand" href="/" aria-label="DataObs home">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <rect x="8" y="10" width="48" height="44" rx="12" stroke="currentColor" stroke-width="4"/>
+          <path d="M22 40V24" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <path d="M32 40V18" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <path d="M42 40V29" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <path d="M18 46C23 41 28 38.5 33 38.5C38 38.5 43 34.5 46 30" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-copy">
+          <strong>DataObs</strong>
+          <span>Data observability and Elasticsearch</span>
+        </span>
+      </a>
+      <nav class="desktop-nav page-nav" aria-label="Primary">
+        <a href="/" aria-current="page">Home</a>
+        <a href="/product/">Product</a>
+        <a href="/elasticsearch-consultancy/">Elasticsearch</a>
+        <a href="/observability-consultancy/">Observability</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <div class="header-cta">
+        <button class="chip-btn" data-theme-toggle aria-label="Switch theme"></button>
+        <a class="btn btn-primary" href="/contact/">Talk to us</a>
+        <button class="menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+      <div class="mini-nav" id="mobile-nav">
+        <nav aria-label="Mobile">
+          <a href="/" aria-current="page">Home</a>
+          <a href="/product/">Product</a>
+          <a href="/elasticsearch-consultancy/">Elasticsearch</a>
+          <a href="/observability-consultancy/">Observability</a>
+          <a href="/contact/">Contact</a>
+        </nav>
       </div>
     </div>
-  </section>
+  </header>
 
-  <section class="section" id="why">
-    <h2>Data platforms fail in silence</h2>
-    <div class="grid-5">
-      <article class="card">Dashboards look healthy while data is stale.</article>
-      <article class="card">Pipelines succeed but output quality drifts.</article>
-      <article class="card">Lineage is incomplete when incidents happen.</article>
-      <article class="card">AI agents move data without enough visibility.</article>
-      <article class="card impact">Telemetry is collected, but data trust and business impact stay unclear.</article>
-    </div>
-  </section>
-
-  <section class="section" id="pillars">
-    <h2>Six-pillar product model</h2>
-    <p class="section-intro">DataObs organises observability around the questions that matter to platform, data, and business teams.</p>
-    <div class="packages">
-      <article class="package">
-        <h3>1. Platform</h3>
-        <p>What is deployed, where, and is it healthy? Hosts, containers, Kubernetes, serverless, and cloud data services.</p>
-      </article>
-      <article class="package">
-        <h3>2. Data Pipeline</h3>
-        <p>Are jobs and streams running correctly and on time? Spark, dbt, Glue, Lambda, Kafka, and more.</p>
-      </article>
-      <article class="package">
-        <h3>3. Data</h3>
-        <p>Can I trust my data? Freshness, volume, schema, nullness, uniqueness, distribution drift, and lineage.</p>
-      </article>
-      <article class="package">
-        <h3>4. FinOps &amp; Cost</h3>
-        <p>What is the platform costing, and why? Allocation, anomalies, and optimisation signals.</p>
-      </article>
-      <article class="package">
-        <h3>5. Business</h3>
-        <p>Is the platform delivering value? SLAs, KPI impact, and data-product reliability.</p>
-      </article>
-      <article class="package">
-        <h3>6. AI &amp; Agent</h3>
-        <p>Can AI and autonomous agents be trusted, controlled, and audited?</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="section" id="capabilities">
-    <h2>Core capabilities</h2>
-    <div class="grid-5">
-      <article class="card"><strong>Quality &amp; freshness</strong><br>Pluggable checks, baselines, and SLA monitoring.</article>
-      <article class="card"><strong>Lineage &amp; impact</strong><br>Dataset and column-level lineage with blast-radius analysis.</article>
-      <article class="card"><strong>Pipeline &amp; streams</strong><br>Job health, lag, throughput, and pathway monitoring.</article>
-      <article class="card"><strong>Incident workflows</strong><br>Alerting, cases, and guided remediation paths.</article>
-      <article class="card impact"><strong>Search-first investigation</strong><br>Elasticsearch + Kibana as the system of record.</article>
-    </div>
-  </section>
-
-  <section class="section" id="architecture">
-    <h2>Architecture principles</h2>
-    <div class="packages">
-      <article class="package">
-        <h3>Elasticsearch-native</h3>
-        <p>Data streams, versioned state indices, transforms, ES|QL, and Kibana for deep investigation. Elasticsearch is the system of record.</p>
-      </article>
-      <article class="package">
-        <h3>Open standards</h3>
-        <p>OpenTelemetry for telemetry. OpenLineage for job and lineage events. Vendor-neutral ingestion by design.</p>
-      </article>
-      <article class="package">
-        <h3>Collection plane</h3>
-        <p>Reuse Elastic Agent / Fleet / EDOT where possible. DataObs Scanner for data-specific scanning, profiling, and quality.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="section" id="services-overview">
-    <h2>How we help you adopt it</h2>
-    <p class="section-intro">The product is open and self-managed. We also offer focused delivery engagements to accelerate value.</p>
-    <div class="packages">
-      <article class="package">
-        <h3>Observability Assessment Sprint</h3>
-        <p>Map telemetry gaps and define a practical implementation roadmap.</p>
-        <p class="package-price">From £2,500</p>
-        <a href="services.html" class="btn btn-secondary">Learn more</a>
-      </article>
-      <article class="package">
-        <h3>OTEL Foundation Build</h3>
-        <p>Implement OpenTelemetry patterns across data pipelines and platforms.</p>
-        <p class="package-price">From £5,000</p>
-        <a href="services.html" class="btn btn-secondary">Learn more</a>
-      </article>
-      <article class="package">
-        <h3>AI Agent Telemetry PoC</h3>
-        <p>Add governance visibility for agent, MCP, and tool activity.</p>
-        <p class="package-price">From £3,000</p>
-        <a href="services.html" class="btn btn-secondary">Learn more</a>
-      </article>
-    </div>
-  </section>
-
-  <section class="section" id="agentguard-callout">
-    <p class="eyebrow">Open-source companion</p>
-    <h2>AgentGuard — AI activity observability</h2>
-    <p>AgentGuard collects and normalises AI activity telemetry into ECS, then routes events to your existing Elastic or OpenSearch stack.</p>
-    <div class="hero-cta">
-      <a class="btn" href="agentguard.html">Explore AgentGuard</a>
-      <a class="btn btn-secondary" href="https://github.com/Jagadeeshck/AgentGuard" target="_blank" rel="noopener">View on GitHub</a>
-    </div>
-  </section>
-
-  <section class="section" id="otel-config-tool">
-    <article class="card">
-      <h3>Free OTel Config Generator</h3>
-      <p>Describe your infrastructure. Get deployable OpenTelemetry Collector configs and an architecture diagram — instantly, in your browser.</p>
-      <a class="btn" href="otel-config-generator.html">Open the tool →</a>
-    </article>
-  </section>
-
-  <section class="section cta" id="contact">
-    <h2>Ready to make your data platform observable?</h2>
-    <p>Elasticsearch-native data observability with open standards, a clear six-pillar model, and practical delivery support.</p>
-    <div class="contact-grid">
-      <article class="contact-call card">
-        <h3>Book a call</h3>
-        <p>Start with a focused architecture conversation to map telemetry gaps and identify the highest-impact first steps.</p>
-        <a class="btn" href="https://calendly.com/dataobs" target="_blank" rel="noopener">Book a free 30-min architecture review</a>
-      </article>
-      <div>
-        <h3>Send a message</h3>
-        <form id="contactForm" class="contact-form" action="https://formspree.io/f/REPLACE_WITH_YOUR_FORMSPREE_ID" method="POST">
-          <input type="hidden" name="_subject" value="DataObs enquiry">
-          <input name="name" placeholder="Name" required>
-          <input name="email" type="email" placeholder="Business email" required>
-          <input type="hidden" name="_replyto" id="replyToField">
-          <input name="company" placeholder="Company">
-          <input name="tools" placeholder="Current tools">
-          <textarea name="challenge" placeholder="Main challenge" required></textarea>
-          <button class="btn" type="submit">Send message</button>
-        </form>
-        <p class="note">We respond within 1 business day. You can also email hello@dataobs.co.uk directly.</p>
+  <main id="main">
+    <section class="hero page-hero">
+      <div class="container-wide">
+        <span class="eyebrow">Product, Elasticsearch and observability</span>
+        <div class="section-head">
+          <h1>Elasticsearch-native data observability, and the expertise to run it.</h1>
+          <p>DataObs is an Elasticsearch-native data observability product in active development. Alongside it, we offer Elasticsearch consultancy and observability consultancy for teams who want help adopting or building on Elastic.</p>
+        </div>
+        <div class="offering-grid">
+          <a class="offering-card" href="/product/">
+            <span class="offering-tag">Product, in development</span>
+            <h2>DataObs product</h2>
+            <p>Data observability built on Elasticsearch and Kibana, with OpenTelemetry and OpenLineage ingestion and a Console for operating it.</p>
+            <span class="offering-link">Explore the product</span>
+          </a>
+          <a class="offering-card" href="/elasticsearch-consultancy/">
+            <span class="offering-tag">Consultancy</span>
+            <h2>Elasticsearch consultancy</h2>
+            <p>Help designing, assessing and delivering Elasticsearch and Elastic Stack work, from discovery through to delivery support.</p>
+            <span class="offering-link">See Elasticsearch services</span>
+          </a>
+          <a class="offering-card" href="/observability-consultancy/">
+            <span class="offering-tag">Consultancy</span>
+            <h2>Observability consultancy</h2>
+            <p>Practical help with telemetry, data health checks, alerting and operating practice, so teams see data problems sooner.</p>
+            <span class="offering-link">See observability services</span>
+          </a>
+        </div>
       </div>
+    </section>
+
+    <section id="how-they-fit">
+      <div class="container-wide">
+        <div class="section-head reveal">
+          <h2>How the three fit together.</h2>
+          <p>The product is the centre. Consultancy backs it for teams who want help adopting DataObs, or building on Elastic more widely.</p>
+        </div>
+        <div class="story-grid reveal">
+          <div class="story-card">
+            <h3>Product</h3>
+            <p>DataObs keeps Elasticsearch and Kibana as the place where observability data is stored and analysed.</p>
+          </div>
+          <div class="story-card">
+            <h3>Elasticsearch consultancy</h3>
+            <p>Expertise in the platform underneath: design, assessment, recommendations and delivery support.</p>
+          </div>
+          <div class="story-card">
+            <h3>Observability consultancy</h3>
+            <p>Telemetry design, checks, alerting and ownership, shaped to how your teams already work.</p>
+          </div>
+          <div class="story-card">
+            <h3>One starting point</h3>
+            <p>Use any one on its own, or combine them. Tell us where you are and we will suggest where to begin.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="signals">
+      <div class="container-wide">
+        <div class="section-head reveal">
+          <h2>What DataObs helps you see sooner.</h2>
+          <p>Teams do not need more disconnected dashboards. They need signals that explain whether data is late, broken, incomplete or risky.</p>
+        </div>
+        <div class="signals-grid reveal">
+          <article class="signal-card">
+            <span class="signal-tag">Freshness</span>
+            <h3>Catch stale data before trust drops.</h3>
+            <p>Detect lagging tables, delayed pipelines, missed SLAs and ingestion gaps before downstream dashboards and decisions are affected.</p>
+          </article>
+          <article class="signal-card">
+            <span class="signal-tag">Quality</span>
+            <h3>Monitor the shape and validity of data.</h3>
+            <p>Track completeness, consistency, rule failures and key validation checks, so you know when data is available but still unsafe to use.</p>
+          </article>
+          <article class="signal-card">
+            <span class="signal-tag">Lineage</span>
+            <h3>Understand where failures spread.</h3>
+            <p>Map upstream and downstream relationships to show impact radius, ownership, and which reports, services or teams are exposed to a break.</p>
+          </article>
+          <article class="signal-card">
+            <span class="signal-tag">Volume</span>
+            <h3>Spot silent anomalies in flow and scale.</h3>
+            <p>Catch row-count drops, spikes, partition gaps and unusual movement patterns that often appear before a bigger incident becomes visible.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact-cta">
+      <div class="container-wide">
+        <div class="cta reveal">
+          <div>
+            <span class="eyebrow">Get in touch</span>
+            <h2>Tell us what you are trying to see.</h2>
+            <p>Whether you are interested in the product, Elasticsearch work or observability help, send us a short note and we will reply by email.</p>
+          </div>
+          <a class="btn btn-primary" href="/contact/">Talk to us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container-wide footer-inner">
+      <div>DataObs: Elasticsearch-native data observability, with Elasticsearch and observability consultancy.</div>
+      <nav aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/product/">Product</a>
+        <a href="/elasticsearch-consultancy/">Elasticsearch</a>
+        <a href="/observability-consultancy/">Observability</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="https://github.com/Jagadeeshck/DataObs" rel="noopener">GitHub</a>
+      </nav>
     </div>
-  </section>
-</main>
-<footer class="site-footer">
-  <p>© 2026 DataObs / KJC INFOTECH Ltd</p>
-  <p>
-    <a href="https://github.com/Jagadeeshck/DataObs" target="_blank" rel="noopener">Product GitHub</a> ·
-    <a href="https://github.com/Jagadeeshck/AgentGuard" target="_blank" rel="noopener">AgentGuard</a> ·
-    <a href="https://github.com/sponsors/Jagadeeshck" target="_blank" rel="noopener">Sponsor</a>
-  </p>
-  <small>Elasticsearch-native · OpenTelemetry-first · UK-based remote delivery</small>
-</footer>
-<script src="script.js"></script>
+  </footer>
+  <script src="/assets/site.js"></script>
 </body>
 </html>

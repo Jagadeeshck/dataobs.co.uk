@@ -6,12 +6,12 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SKIP_DIRS = new Set(['.git', '.github', '.kiro', 'node_modules', 'docs', 'tests', 'scripts', 'assets']);
-const ORIGIN = 'https://www.dataobs.co.uk';
+const ORIGIN = 'https://dataobs.co.uk';
 const FORBIDDEN = [
   'production-ready', 'production ready', 'certified',
   'generally available', 'vendor-neutral', 'consultancy-only',
 ];
-const NAV_LINKS = ['/', '/product/', '/elasticsearch-consultancy/', '/observability-consultancy/', '/contact/'];
+const NAV_LINKS = ['/', '/product/', '/elasticsearch-consultancy/', '/observability-consultancy/', '/services/', '/contact/'];
 
 const errors = [];
 const warnings = [];
@@ -32,7 +32,7 @@ function findPages(dir) {
 }
 
 const pageFiles = findPages(ROOT).sort();
-const pages = pageFiles.map((file) => {
+const allPages = pageFiles.map((file) => {
   const rel = relative(ROOT, file).split(sep).join('/');
   let url;
   if (rel === 'index.html') url = '/';
@@ -41,8 +41,9 @@ const pages = pageFiles.map((file) => {
   const html = readFileSync(file, 'utf8');
   return { rel, url, html, is404: rel === '404.html' };
 });
+// Redirect stubs (meta refresh) get their own checks and skip page, header/footer and sitemap checks.
+const isRedirect = (p) => tagsOf(stripComments(p.html), 'meta').some((t) => (attr(t, 'http-equiv') || '').toLowerCase() === 'refresh');
 
-if (pages.length === 0) fail('', 'no HTML pages found');
 
 // ---- Helpers ----
 const stripComments = (h) => h.replace(/<!--[\s\S]*?-->/g, '');
@@ -75,6 +76,20 @@ function resolvesToFile(pageUrl, ref) {
   return true;
 }
 
+const pages = allPages.filter((p) => !isRedirect(p));
+const redirects = allPages.filter(isRedirect);
+if (pages.length === 0) fail('', 'no HTML pages found');
+// ---- Redirect stub checks ----
+for (const r of redirects) {
+  const html = stripComments(r.html);
+  const robots = metaContent(html, 'name', 'robots') || '';
+  if (!/\bnoindex\b/i.test(robots)) fail(r.rel, 'redirect stub must have <meta name="robots" content="noindex">');
+  const refresh = tagsOf(html, 'meta').find((t) => (attr(t, 'http-equiv') || '').toLowerCase() === 'refresh');
+  const target = ((attr(refresh, 'content') || '').match(/url\s*=\s*(\S+)/i) || [])[1];
+  if (!target) fail(r.rel, 'redirect stub refresh has no url=');
+  else if (!resolvesToFile(r.url, target)) fail(r.rel, `redirect target "${target}" does not resolve to a page`);
+  else if (target === r.url) fail(r.rel, 'redirect target is the stub itself');
+}
 // ---- Per page checks ----
 const titles = new Map();
 const descriptions = new Map();
@@ -154,6 +169,14 @@ for (const page of pages) {
   const js = tagsOf(html, 'script').filter((t) => attr(t, 'src') === '/assets/site.js').length;
   if (css !== 1) fail(rel, `expected exactly one /assets/site.css reference, found ${css}`);
   if (js !== 1) fail(rel, `expected exactly one /assets/site.js reference, found ${js}`);
+  for (const t of tagsOf(html, 'link').filter((x) => /stylesheet/i.test(attr(x, 'rel') || ''))) {
+    const h = attr(t, 'href') || '';
+    if (h.startsWith('/') && !h.startsWith('//') && h !== '/assets/site.css' && !h.startsWith('/assets/pages/')) fail(rel, `stylesheet "${h}" must be /assets/site.css or under /assets/pages/`);
+  }
+  for (const t of tagsOf(html, 'script')) {
+    const v = attr(t, 'src') || '';
+    if (v.startsWith('/') && !v.startsWith('//') && v !== '/assets/site.js' && !v.startsWith('/assets/pages/')) fail(rel, `script "${v}" must be /assets/site.js or under /assets/pages/`);
+  }
   const fonts = tagsOf(html, 'link').filter((t) => /fontshare/i.test(attr(t, 'href') || ''));
   if (fonts.length === 0) fail(rel, 'no Fontshare stylesheet link');
   for (const f of fonts) if (!/[?&]display=swap\b/.test(attr(f, 'href'))) fail(rel, 'Fontshare link is missing display=swap');
@@ -214,7 +237,7 @@ if (!existsSync(sitemapPath)) {
 // 6. CNAME
 const cnamePath = join(ROOT, 'CNAME');
 if (!existsSync(cnamePath)) fail('', 'CNAME not found');
-else if (readFileSync(cnamePath, 'utf8').trim() !== 'www.dataobs.co.uk') fail('CNAME', 'must equal www.dataobs.co.uk');
+else if (readFileSync(cnamePath, 'utf8').trim() !== 'dataobs.co.uk') fail('CNAME', 'must equal dataobs.co.uk');
 
 // Lead endpoint warning
 const contact = pages.find((p) => p.url === '/contact/');
@@ -226,7 +249,7 @@ if (contact) {
 for (const w of warnings) console.warn(`WARN  ${w}`);
 if (errors.length) {
   for (const e of errors) console.error(`FAIL  ${e}`);
-  console.error(`\nlint-site: ${errors.length} problem(s) in ${pages.length} page(s)`);
+  console.error(`\nlint-site: ${errors.length} problem(s) in ${pages.length} page(s), ${redirects.length} redirect stub(s)`);
   process.exit(1);
 }
-console.log(`lint-site: OK (${pages.length} pages checked)`);
+console.log(`lint-site: OK (${pages.length} pages and ${redirects.length} redirect stubs checked)`);

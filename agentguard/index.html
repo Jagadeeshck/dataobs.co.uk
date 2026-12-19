@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentGuard | AI activity observability | DataObs</title>
+  <meta name="description" content="AgentGuard is a planned DataObs capability for visibility into AI agent and tool activity across your data platform. It is in development and early access, and is not available today.">
+  <link rel="canonical" href="https://dataobs.co.uk/agentguard/">
+  <meta property="og:title" content="AgentGuard | AI activity observability | DataObs">
+  <meta property="og:description" content="AgentGuard is a planned DataObs capability for visibility into AI agent and tool activity across your data platform. It is in development and early access, and is not available today.">
+  <meta property="og:image" content="https://dataobs.co.uk/assets/og-image.png">
+  <meta property="og:url" content="https://dataobs.co.uk/agentguard/">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b0f19">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=cabinet-grotesk@500,700,800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('dataobs-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="container-wide header-inner">
+      <a class="brand" href="/" aria-label="DataObs home">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <rect x="8" y="10" width="48" height="44" rx="12" stroke="currentColor" stroke-width="4"/>
+          <path d="M22 40V24" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <path d="M32 40V18" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <path d="M42 40V29" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <path d="M18 46C23 41 28 38.5 33 38.5C38 38.5 43 34.5 46 30" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-copy">
+          <strong>DataObs</strong>
+          <span>Data observability and Elasticsearch</span>
+        </span>
+      </a>
+      <nav class="desktop-nav page-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/product/">Product</a>
+        <a href="/elasticsearch-consultancy/">Elasticsearch</a>
+        <a href="/observability-consultancy/">Observability</a>
+        <a href="/services/">Services</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <div class="header-cta">
+        <button class="chip-btn" data-theme-toggle aria-label="Switch theme"></button>
+        <a class="btn btn-primary" href="/contact/">Talk to us</a>
+        <button class="menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+      <div class="mini-nav" id="mobile-nav">
+        <nav aria-label="Mobile">
+          <a href="/">Home</a>
+          <a href="/product/">Product</a>
+          <a href="/elasticsearch-consultancy/">Elasticsearch</a>
+          <a href="/observability-consultancy/">Observability</a>
+          <a href="/services/">Services</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero page-hero">
+      <div class="container-wide" style="position:relative;z-index:1">
+        <span class="eyebrow">AgentGuard</span>
+        <h1>Visibility into AI agent and tool activity across your data platform</h1>
+        <p class="muted" style="margin-top:1.15rem;max-width:44rem;font-size:var(--text-lg)">AgentGuard is the planned DataObs capability for AI activity observability. The aim is to collect AI activity telemetry, normalise it to ECS, and route it to your existing Elastic or OpenSearch stack.</p>
+        <div class="status-banner" role="note" style="margin-top:1.75rem">
+          <div>
+            <strong>In development, early access only</strong>
+            <p>AgentGuard is in development and early access. It is not available today. In the DataObs capability ledger, AI and agent observability is recorded as not started and is future scope. Nothing on this page describes a feature you can use now.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="scope">
+      <div class="container-wide">
+        <div class="section-head">
+          <h2>Planned scope</h2>
+          <p>These are the areas AgentGuard is intended to cover. None of them is implemented or validated yet.</p>
+        </div>
+        <div class="signals-grid">
+          <article class="signal-card reveal"><span class="signal-tag">Future scope</span><h3>Browser AI visibility</h3><p>Visibility into AI use from the browser.</p></article>
+          <article class="signal-card reveal"><span class="signal-tag">Future scope</span><h3>MCP tool monitoring</h3><p>Visibility into Model Context Protocol tool activity.</p></article>
+          <article class="signal-card reveal"><span class="signal-tag">Future scope</span><h3>Token and latency tracking</h3><p>Token use and latency for AI calls.</p></article>
+          <article class="signal-card reveal"><span class="signal-tag">Future scope</span><h3>Sensitive data access detection</h3><p>Detection of AI access to sensitive data.</p></article>
+          <article class="signal-card reveal"><span class="signal-tag">Future scope</span><h3>Elastic Agent integration</h3><p>Collection through an Elastic Agent integration.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="how-it-works">
+      <div class="container-wide">
+        <div class="section-head">
+          <h2>How it is intended to work</h2>
+          <p>This is the design intent, not a description of a running product.</p>
+        </div>
+        <div class="story-grid story-grid-3">
+          <article class="story-card reveal"><span class="signal-tag">Step 1</span><h3>Deploy</h3><p>Deploy an Elastic Agent integration.</p></article>
+          <article class="story-card reveal"><span class="signal-tag">Step 2</span><h3>Normalise</h3><p>Events are collected and normalised to ECS.</p></article>
+          <article class="story-card reveal"><span class="signal-tag">Step 3</span><h3>Route</h3><p>Events are routed to your existing Elastic, OpenSearch or SIEM stack.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="use-cases">
+      <div class="container-wide">
+        <div class="section-head">
+          <h2>Intended use cases</h2>
+          <p>Problems AgentGuard is being designed to help with.</p>
+        </div>
+        <div class="story-grid story-grid-3">
+          <article class="story-card reveal"><h3>Shadow AI monitoring</h3><p>See which AI tools are in use across your organisation.</p></article>
+          <article class="story-card reveal"><h3>MCP tool governance</h3><p>See which tools agents call, to support governance of that activity.</p></article>
+          <article class="story-card reveal"><h3>Compliance evidence for AI data access</h3><p>Keep a record of AI access to data that can support compliance work.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="early-access">
+      <div class="container-wide">
+        <div class="cta reveal">
+          <div>
+            <h2>Ask about early access</h2>
+            <p>If AI agent and tool activity matters on your data platform, tell us what you need. We will reply by email. See the <a href="/product/">DataObs product page</a> for the current state of the product.</p>
+          </div>
+          <div class="hero-actions" style="margin-top:0">
+            <a class="btn btn-primary" href="/contact/?topic=product">Ask about early access</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container-wide footer-inner">
+      <div>DataObs: Elasticsearch-native data observability, with Elasticsearch and observability consultancy.</div>
+      <nav aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/product/">Product</a>
+        <a href="/elasticsearch-consultancy/">Elasticsearch</a>
+        <a href="/observability-consultancy/">Observability</a>
+        <a href="/services/">Services</a>
+        <a href="/contact/">Contact</a>
+        <a href="/how-we-work/">How we work</a>
+        <a href="/agentguard/">AgentGuard</a>
+        <a href="/otel-config-generator/">OTel config generator</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="https://github.com/Jagadeeshck/DataObs" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/assets/site.js"></script>
+</body>
+</html>

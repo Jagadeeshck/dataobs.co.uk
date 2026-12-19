@@ -1,6 +1,6 @@
 # dataobs.co.uk
 
-Public website for **DataObs** (https://www.dataobs.co.uk): an Elasticsearch-native data observability product, plus Elasticsearch and observability consultancy. Plain HTML, CSS and JavaScript with no build step, hosted on GitHub Pages.
+Public website for **DataObs** (https://dataobs.co.uk): an Elasticsearch-native data observability product, plus Elasticsearch and observability consultancy. Plain HTML, CSS and JavaScript with no build step, hosted on GitHub Pages.
 
 ## Offerings
 
@@ -10,8 +10,10 @@ Public website for **DataObs** (https://www.dataobs.co.uk): an Elasticsearch-nat
 
 ## Site structure
 
-- `index.html`, `product/`, `elasticsearch-consultancy/`, `observability-consultancy/`, `contact/`, `privacy/`, `404.html`: pages.
+- `index.html`, `product/`, `elasticsearch-consultancy/`, `observability-consultancy/`, `services/`, `how-we-work/`, `agentguard/`, `otel-config-generator/`, `contact/`, `privacy/`, `404.html`: pages.
+- `product.html`, `contact.html`, `services.html`, `how-we-work.html`, `agentguard.html`, `otel-config-generator.html`: redirect stubs (`noindex`, meta refresh and `location.replace`) from the old flat URLs to the folder URLs.
 - `assets/`: `site.css`, `site.js`, `favicon.svg`, `og-image.png`, `dataobs-mark.svg`.
+- `assets/pages/`: page-specific CSS and JS for `services/`, `how-we-work/` and `otel-config-generator/` (for example `otel-config-generator.js`), loaded in addition to `site.css` and `site.js`.
 - `robots.txt`, `sitemap.xml`, `CNAME`: crawler and hosting files.
 - `docs/claims.md`: claims policy and the evidence register for statements made on the site.
 - `scripts/lint-site.mjs`: site linter.
@@ -47,7 +49,7 @@ Both run in CI before every deploy.
 
 ## Deployment
 
-Pushes to `main` run `.github/workflows/pages.yml`, which runs the tests and linter, then publishes the site to GitHub Pages. `README.md`, `docs/`, `scripts/` and `tests/` are excluded from the published output. The custom domain is set in `CNAME` (`www.dataobs.co.uk`). Use feature branches and pull requests for updates.
+Pushes to `main` run `.github/workflows/pages.yml`, which runs the tests and linter, then publishes the site to GitHub Pages. `README.md`, `docs/`, `scripts/` and `tests/` are excluded from the published output. The custom domain is set in `CNAME` (`dataobs.co.uk`). Use feature branches and pull requests for updates.
 
 ## Licence and contributing
 

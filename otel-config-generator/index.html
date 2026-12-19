@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OTel Config Generator | DataObs</title>
+  <meta name="description" content="Build OpenTelemetry Collector YAML for agent, gateway or agent-plus-gateway setups. Pick your sources and backends, review the config and copy it. It runs in your browser and sends nothing.">
+  <link rel="canonical" href="https://dataobs.co.uk/otel-config-generator/">
+  <meta property="og:title" content="OTel Config Generator | DataObs">
+  <meta property="og:description" content="Build OpenTelemetry Collector YAML for agent, gateway or agent-plus-gateway setups. Pick your sources and backends, review the config and copy it. It runs in your browser and sends nothing.">
+  <meta property="og:image" content="https://dataobs.co.uk/assets/og-image.png">
+  <meta property="og:url" content="https://dataobs.co.uk/otel-config-generator/">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b0f19">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=cabinet-grotesk@500,700,800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('dataobs-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/pages/otel-config-generator.css">
+  <script src="/assets/pages/otel-config-generator.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="container-wide header-inner">
+      <a class="brand" href="/" aria-label="DataObs home">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <rect x="8" y="10" width="48" height="44" rx="12" stroke="currentColor" stroke-width="4"/>
+          <path d="M22 40V24" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <path d="M32 40V18" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <path d="M42 40V29" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <path d="M18 46C23 41 28 38.5 33 38.5C38 38.5 43 34.5 46 30" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-copy">
+          <strong>DataObs</strong>
+          <span>Data observability and Elasticsearch</span>
+        </span>
+      </a>
+      <nav class="desktop-nav page-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/product/">Product</a>
+        <a href="/elasticsearch-consultancy/">Elasticsearch</a>
+        <a href="/observability-consultancy/">Observability</a>
+        <a href="/services/">Services</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <div class="header-cta">
+        <button class="chip-btn" data-theme-toggle aria-label="Switch theme"></button>
+        <a class="btn btn-primary" href="/contact/">Talk to us</a>
+        <button class="menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+      <div class="mini-nav" id="mobile-nav">
+        <nav aria-label="Mobile">
+          <a href="/">Home</a>
+          <a href="/product/">Product</a>
+          <a href="/elasticsearch-consultancy/">Elasticsearch</a>
+          <a href="/observability-consultancy/">Observability</a>
+          <a href="/services/">Services</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="otel-tool">
+    <section class="hero">
+      <div class="container-wide">
+        <div class="hero-copy">
+          <span class="eyebrow">Free tool</span>
+          <h1>OpenTelemetry Collector config generator</h1>
+          <p>Describe where telemetry comes from and where it should go. The tool writes Collector YAML for an agent, a gateway, or both, plus a diagram of the flow.</p>
+          <p><strong>Everything runs in your browser. Nothing you enter is sent anywhere.</strong> The page makes no requests with your input and stores nothing.</p>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container-wide">
+        <noscript><p class="form-message"><strong>JavaScript is off.</strong> The generator needs JavaScript to run in your browser. <a href="/contact/">Contact us</a> if you would rather we help with your Collector config.</p></noscript>
+        <div class="otel-layout">
+          <div class="panel">
+            <div class="form">
+              <h2>1. What are you collecting from?</h2>
+              <div id="sourceRows"></div>
+              <div><button id="addSource" class="btn btn-secondary" type="button">Add source</button></div>
+
+              <h2>2. How should the Collector run?</h2>
+              <fieldset class="deploy-options">
+                <legend>Deployment mode</legend>
+                <label><input type="radio" name="deploy" value="agent" checked> Agent on each host</label>
+                <label><input type="radio" name="deploy" value="gateway"> Central gateway only</label>
+                <label><input type="radio" name="deploy" value="hybrid"> Agent and gateway</label>
+              </fieldset>
+              <div id="gatewayWrap" class="field">
+                <label for="gatewayEndpoint">Central gateway endpoint</label>
+                <input id="gatewayEndpoint" type="text" maxlength="200" value="otelcol-gateway:4317" aria-describedby="gatewayHint">
+                <p class="hint" id="gatewayHint">Agents forward to this address when you choose agent and gateway.</p>
+              </div>
+
+              <h2>3. Where should telemetry go?</h2>
+              <fieldset>
+                <legend>Backends</legend>
+                <div id="backends"></div>
+              </fieldset>
+              <div><button id="generate" class="btn btn-primary" type="button">Generate configs</button></div>
+            </div>
+          </div>
+          <div class="panel" aria-labelledby="out-heading">
+            <h2 id="out-heading">Generated config</h2>
+            <p class="hint">Choose your sources and at least one backend, then select Generate configs.</p>
+            <ul id="validation" role="status" tabindex="-1"></ul>
+            <div id="outputArea" hidden>
+              <div class="otel-actions" id="configTabs" role="group" aria-label="Config to show"></div>
+              <label for="yamlOut" class="hint">Collector YAML (read only)</label>
+              <textarea id="yamlOut" readonly spellcheck="false" rows="22"></textarea>
+              <div class="otel-actions">
+                <button class="btn btn-secondary" id="copyBtn" type="button">Copy to clipboard</button>
+                <button class="btn btn-secondary" id="downloadYamlBtn" type="button">Download .yaml</button>
+              </div>
+              <p id="copyStatus" class="form-message" role="status" aria-live="polite"></p>
+              <div class="otel-diagram">
+                <svg id="archSvg" viewBox="0 0 900 500" role="img" aria-label="Diagram of sources, collectors and backends"></svg>
+                <div class="otel-actions"><button class="btn btn-secondary" id="downloadSvg" type="button">Download diagram as SVG</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="status-banner otel-note">
+          <div>
+            <strong>A starting point, not a finished config.</strong>
+            <p>Review the generated YAML against your Collector version, distribution and environment before you use it. Secrets are never written into the file: the config reads them from environment variables, which you set on the Collector.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container-wide">
+        <div class="contact-card">
+          <h2>Want a second pair of eyes on your Collector setup?</h2>
+          <p>DataObs can review your OpenTelemetry pipelines and your Elasticsearch backend. Tell us about your setup and we will reply by email.</p>
+          <p><a class="btn btn-primary" href="/contact/">Talk to us</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container-wide footer-inner">
+      <div>DataObs: Elasticsearch-native data observability, with Elasticsearch and observability consultancy.</div>
+      <nav aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/product/">Product</a>
+        <a href="/elasticsearch-consultancy/">Elasticsearch</a>
+        <a href="/observability-consultancy/">Observability</a>
+        <a href="/services/">Services</a>
+        <a href="/contact/">Contact</a>
+        <a href="/how-we-work/">How we work</a>
+        <a href="/agentguard/">AgentGuard</a>
+        <a href="/otel-config-generator/">OTel config generator</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="https://github.com/Jagadeeshck/DataObs" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/assets/site.js"></script>
+</body>
+</html>

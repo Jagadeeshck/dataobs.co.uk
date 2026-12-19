@@ -20,12 +20,28 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Unit tests
+        run: node --test
+      - name: Lint site
+        run: node scripts/lint-site.mjs
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Build _site
+        run: |
+          mkdir -p _site
+          rsync -a \
+            --exclude='/_site' --exclude='/.git' --exclude='/.github' \
+            --exclude='/.kiro' --exclude='/tests' --exclude='/scripts' \
+            --exclude='/docs' --exclude='/node_modules' --exclude='/README.md' \
+            ./ _site/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
   deploy:
     environment:

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DataObs product: Elasticsearch-native data observability</title>
+  <meta name="description" content="DataObs is an Elasticsearch-native Data Observability and Data Streams Monitoring product, under active development and not a production release.">
+  <link rel="canonical" href="https://dataobs.co.uk/product/">
+  <meta property="og:title" content="DataObs product: Elasticsearch-native data observability">
+  <meta property="og:description" content="DataObs is an Elasticsearch-native Data Observability and Data Streams Monitoring product, under active development and not a production release.">
+  <meta property="og:image" content="https://dataobs.co.uk/assets/og-image.png">
+  <meta property="og:url" content="https://dataobs.co.uk/product/">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b1215">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=cabinet-grotesk@500,700,800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('dataobs-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="container-wide header-inner">
+      <a class="brand" href="/" aria-label="DataObs home">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <rect x="8" y="10" width="48" height="44" rx="12" stroke="currentColor" stroke-width="4"/>
+          <path d="M22 40V24" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <path d="M32 40V18" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <path d="M42 40V29" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <path d="M18 46C23 41 28 38.5 33 38.5C38 38.5 43 34.5 46 30" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-copy">
+          <strong>DataObs</strong>
+          <span>Data observability and Elasticsearch</span>
+        </span>
+      </a>
+      <nav class="desktop-nav page-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/product/" aria-current="page">Product</a>
+        <a href="/elasticsearch-consultancy/">Elasticsearch</a>
+        <a href="/observability-consultancy/">Observability</a>
+        <a href="/services/">Services</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <div class="header-cta">
+        <button class="chip-btn" data-theme-toggle aria-label="Switch theme"></button>
+        <a class="btn btn-primary" href="/contact/">Talk to us</a>
+        <button class="menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+      <div class="mini-nav" id="mobile-nav">
+        <nav aria-label="Mobile">
+          <a href="/">Home</a>
+          <a href="/product/" aria-current="page">Product</a>
+          <a href="/elasticsearch-consultancy/">Elasticsearch</a>
+          <a href="/observability-consultancy/">Observability</a>
+          <a href="/services/">Services</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero page-hero">
+      <div class="container-wide" style="position:relative;z-index:1">
+        <span class="eyebrow">Product</span>
+        <h1>DataObs, built on Elasticsearch</h1>
+        <p class="muted" style="margin-top:1.15rem;max-width:44rem;font-size:var(--text-lg)">DataObs is an Elasticsearch-native Data Observability and Data Streams Monitoring product. Elasticsearch and Kibana are the storage and analysis platform. OpenTelemetry and OpenLineage are the ingestion standards. The DataObs Console is a React UI for operating the product.</p>
+        <div class="status-banner" role="note" style="margin-top:1.75rem">
+          <div>
+            <strong>Under active development</strong>
+            <p>DataObs is under active development and is not a production release. Capability claims on this page are gated by evidence. Browser and accessibility certification of the Console has not been completed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="container-wide">
+        <div class="section-head">
+          <h2>Architecture</h2>
+          <p>Collectors send telemetry and lineage through OpenTelemetry and OpenLineage to a Collector, which writes to Elasticsearch. Kibana and the DataObs Console read from it.</p>
+        </div>
+        <div class="panel reveal" style="padding:1.25rem;overflow-x:auto">
+          <svg viewBox="0 0 960 300" width="960" role="img" aria-labelledby="arch-title arch-desc" xmlns="http://www.w3.org/2000/svg" style="min-width:640px;margin-inline:auto" font-family="inherit">
+            <title id="arch-title">DataObs architecture</title>
+            <desc id="arch-desc">Collectors send data using OpenTelemetry and OpenLineage to a Collector. The Collector writes to Elasticsearch. Kibana and the DataObs Console read from Elasticsearch.</desc>
+            <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+            <g fill="none" stroke="currentColor" stroke-width="2" color="var(--color-text-muted)">
+              <rect x="10" y="110" width="140" height="80" rx="14" stroke="var(--color-primary)"/>
+              <rect x="200" y="110" width="170" height="80" rx="14"/>
+              <rect x="420" y="110" width="130" height="80" rx="14"/>
+              <rect x="600" y="110" width="150" height="80" rx="14" stroke="var(--color-primary)"/>
+              <rect x="800" y="50" width="150" height="70" rx="14"/>
+              <rect x="800" y="180" width="150" height="70" rx="14"/>
+              <path d="M150 150H198" marker-end="url(#arr)"/>
+              <path d="M370 150H418" marker-end="url(#arr)"/>
+              <path d="M550 150H598" marker-end="url(#arr)"/>
+              <path d="M750 135L798 95" marker-end="url(#arr)"/>
+              <path d="M750 165L798 215" marker-end="url(#arr)"/>
+            </g>
+            <g fill="var(--color-text)" font-size="16" font-weight="700" text-anchor="middle">
+              <text x="80" y="146">Collectors</text>
+              <text x="285" y="146">OpenTelemetry</text>
+              <text x="285" y="168">OpenLineage</text>
+              <text x="485" y="155">Collector</text>
+              <text x="675" y="155">Elasticsearch</text>
+              <text x="875" y="90">Kibana</text>
+              <text x="875" y="220">DataObs Console</text>
+            </g>
+            <g fill="var(--color-text-muted)" font-size="12" text-anchor="middle">
+              <text x="80" y="168">collection foundations</text>
+            </g>
+          </svg>
+        </div>
+        <p class="muted" style="margin-top:1rem;max-width:62ch">Collection foundations exist for Elastic Agent, Fleet and EDOT, the DataObs Scanner, PostgreSQL scanning, AWS collection and Kafka observation. They are foundations, not a claim of support for every source.</p>
+      </div>
+    </section>
+
+    <section id="console">
+      <div class="container-wide">
+        <div class="section-head">
+          <h2>Implemented Console surfaces</h2>
+          <p>Each route below is an implemented surface. The label on each card is its maturity state in the product's capability ledger. None is validated yet.</p>
+        </div>
+        <div class="signals-grid">
+          <article class="signal-card reveal"><span class="signal-tag">Foundation</span><h3>Command Center</h3><p>Overview landing surface of the Console.</p></article>
+          <article class="signal-card reveal"><span class="signal-tag">Foundation</span><h3>Flow</h3><p>Flow view of data movement.</p></article>
+          <article class="signal-card reveal"><span class="signal-tag">Foundation</span><h3>Assets</h3><p>Asset catalog and Asset 360.</p></article>
+          <article class="signal-card reveal"><span class="signal-tag">Implemented, not yet validated</span><h3>Pathways</h3><p>Pathway Inventory and Pathway 360.</p></article>
+          <article class="signal-card reveal"><span class="signal-tag">Implemented, not yet validated</span><h3>Streams</h3><p>Inventory plus Topic, Consumer Group, Cluster, Connector and Schema 360 views.</p></article>
+          <article class="signal-card reveal"><span class="signal-tag">Implemented, not yet validated</span><h3>Data Products</h3><p>Data product list and detail views.</p></article>
+          <article class="signal-card reveal"><span class="signal-tag">Implemented, not yet validated</span><h3>Data Quality</h3><p>Monitor authoring and Monitor 360.</p></article>
+          <article class="signal-card reveal"><span class="signal-tag">Implemented, not yet validated</span><h3>Jobs</h3><p>Jobs inventory, Job 360 and Run 360.</p></article>
+          <article class="signal-card reveal"><span class="signal-tag">Implemented, not yet validated</span><h3>Lineage</h3><p>Bounded dataset and column lineage.</p></article>
+          <article class="signal-card reveal"><span class="signal-tag">Implemented, not yet validated</span><h3>Incidents</h3><p>Incident Inbox and Workbench.</p></article>
+          <article class="signal-card reveal"><span class="signal-tag">Foundation</span><h3>Integrations</h3><p>Integrations catalogue.</p></article>
+          <article class="signal-card reveal"><span class="signal-tag">Foundation</span><h3>Onboarding</h3><p>Onboarding surface.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="signal-path">
+      <div class="container-wide">
+        <div class="section-head">
+          <h2>Signal path</h2>
+          <p>The signal path is a defined contract. It has not been shown to work end to end.</p>
+        </div>
+        <div class="panel reveal" style="padding:1.5rem">
+          <ol class="list" style="list-style:none">
+            <li class="list-row"><span>1. Quality check</span></li>
+            <li class="list-row"><span>2. OpenTelemetry</span></li>
+            <li class="list-row"><span>3. Collector</span></li>
+            <li class="list-row"><span>4. Elasticsearch</span></li>
+            <li class="list-row"><span>5. Finding</span></li>
+            <li class="list-row"><span>6. Incident</span></li>
+            <li class="list-row"><span>7. Notification to Slack, PagerDuty or ServiceNow</span></li>
+          </ol>
+          <p class="muted" style="margin-top:1rem">Incidents are deduplicated and notification outcomes are redaction-safe. Autonomous remediation is not enabled. The contract is implemented, not yet validated, and no retained hosted run of the full path exists yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <div class="container-wide">
+        <div class="section-head">
+          <h2>Six pillars</h2>
+          <p>The product targets a six-pillar model. Platform, Data Pipeline and Data are the current focus, which is a direction, not a claim of completion. The other three are future scope.</p>
+        </div>
+        <div class="story-grid story-grid-3">
+          <article class="story-card reveal"><span class="signal-tag">Current focus</span><h3>Platform</h3><p>Platform foundations for running DataObs on Elasticsearch.</p></article>
+          <article class="story-card reveal"><span class="signal-tag">Current focus</span><h3>Data Pipeline</h3><p>Jobs, runs and OpenLineage-based pipeline visibility.</p></article>
+          <article class="story-card reveal"><span class="signal-tag">Current focus</span><h3>Data</h3><p>Assets, pathways, streams and data quality.</p></article>
+          <article class="story-card reveal"><span class="signal-tag">Future scope</span><h3>Business</h3><p>Business reliability scorecards are not started.</p></article>
+          <article class="story-card reveal"><span class="signal-tag">Future scope</span><h3>FinOps and Cost</h3><p>Not started.</p></article>
+          <article class="story-card reveal"><span class="signal-tag">Future scope</span><h3>AI and Agent</h3><p>AI and agent observability and an advisor are not started.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="source">
+      <div class="container-wide">
+        <div class="cta reveal">
+          <div>
+            <h2>Talk to us about DataObs</h2>
+            <p>The source is publicly visible on GitHub. DataObs is proprietary software owned by KJC InfoTech Limited. Tell us about your platform and we will reply by email.</p>
+          </div>
+          <div class="hero-actions" style="margin-top:0">
+            <a class="btn btn-primary" href="/contact/?topic=product">Enquire about DataObs</a>
+            <a class="btn btn-secondary" href="https://github.com/Jagadeeshck/DataObs" rel="noopener">View on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container-wide footer-inner">
+      <div>DataObs: Elasticsearch-native data observability, with Elasticsearch and observability consultancy.</div>
+      <nav aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/product/">Product</a>
+        <a href="/elasticsearch-consultancy/">Elasticsearch</a>
+        <a href="/observability-consultancy/">Observability</a>
+        <a href="/services/">Services</a>
+        <a href="/contact/">Contact</a>
+        <a href="/how-we-work/">How we work</a>
+        <a href="/agentguard/">AgentGuard</a>
+        <a href="/otel-config-generator/">OTel config generator</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="https://github.com/Jagadeeshck/DataObs" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How We Work | DataObs</title>
+  <meta name="description" content="How DataObs designs OpenTelemetry-first observability: collector patterns, telemetry enrichment, a reference architecture, the open-source DPE framework, and founder-led delivery.">
+  <link rel="canonical" href="https://dataobs.co.uk/how-we-work/">
+  <meta property="og:title" content="How We Work | DataObs">
+  <meta property="og:description" content="How DataObs designs OpenTelemetry-first observability: collector patterns, telemetry enrichment, a reference architecture, the open-source DPE framework, and founder-led delivery.">
+  <meta property="og:image" content="https://dataobs.co.uk/assets/og-image.png">
+  <meta property="og:url" content="https://dataobs.co.uk/how-we-work/">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b0f19">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=cabinet-grotesk@500,700,800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('dataobs-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/pages/how-we-work.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="container-wide header-inner">
+      <a class="brand" href="/" aria-label="DataObs home">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <rect x="8" y="10" width="48" height="44" rx="12" stroke="currentColor" stroke-width="4"/>
+          <path d="M22 40V24" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <path d="M32 40V18" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <path d="M42 40V29" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <path d="M18 46C23 41 28 38.5 33 38.5C38 38.5 43 34.5 46 30" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-copy">
+          <strong>DataObs</strong>
+          <span>Data observability and Elasticsearch</span>
+        </span>
+      </a>
+      <nav class="desktop-nav page-nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/product/">Product</a>
+        <a href="/elasticsearch-consultancy/">Elasticsearch</a>
+        <a href="/observability-consultancy/">Observability</a>
+        <a href="/services/">Services</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <div class="header-cta">
+        <button class="chip-btn" data-theme-toggle aria-label="Switch theme"></button>
+        <a class="btn btn-primary" href="/contact/">Talk to us</a>
+        <button class="menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+      <div class="mini-nav" id="mobile-nav">
+        <nav aria-label="Mobile">
+          <a href="/">Home</a>
+          <a href="/product/">Product</a>
+          <a href="/elasticsearch-consultancy/">Elasticsearch</a>
+          <a href="/observability-consultancy/">Observability</a>
+          <a href="/services/">Services</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero page-hero">
+      <div class="container-wide">
+        <div class="hero-copy">
+          <span class="eyebrow">How we work</span>
+          <h1>OpenTelemetry-first, handed over so your team can run it</h1>
+          <p>DataObs designs and implements OpenTelemetry patterns for data and platform observability. We are not tied to one backend, and every engagement is built to be handed over to the team that will operate it.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/contact/">Talk to us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="otel-guide">
+      <div class="container-wide">
+        <div class="section-head reveal">
+          <span class="eyebrow">Collect · enrich · route · correlate</span>
+          <h2>OpenTelemetry visual guide for data observability</h2>
+          <p>We use OpenTelemetry patterns to collect, enrich, route and correlate telemetry from applications, data pipelines, AI agents, cloud platforms and security systems.</p>
+        </div>
+        <div class="hww-grid">
+          <article class="panel hww-panel reveal">
+            <h3>1. Signals connected to DataObs context</h3>
+            <svg class="hww-svg" viewBox="0 0 400 260" role="img" aria-labelledby="sig-t sig-d">
+              <title id="sig-t">Six telemetry signal types around a context layer</title>
+              <desc id="sig-d">A central DataObs context layer is linked to six signal types: traces, metrics, logs, events, profiles, and baggage or context.</desc>
+              <g class="hww-links">
+                <line x1="200" y1="130" x2="200" y2="30"/><line x1="200" y1="130" x2="330" y2="75"/><line x1="200" y1="130" x2="330" y2="185"/>
+                <line x1="200" y1="130" x2="200" y2="230"/><line x1="200" y1="130" x2="70" y2="185"/><line x1="200" y1="130" x2="70" y2="75"/>
+              </g>
+              <circle class="hww-core" cx="200" cy="130" r="42"/>
+              <text class="hww-core-text" x="200" y="127" text-anchor="middle">DataObs</text>
+              <text class="hww-core-text" x="200" y="144" text-anchor="middle">context layer</text>
+              <g class="hww-node" data-signal="traces"><rect x="160" y="14" width="80" height="32" rx="16"/><text x="200" y="35" text-anchor="middle">Traces</text></g>
+              <g class="hww-node" data-signal="metrics"><rect x="290" y="59" width="80" height="32" rx="16"/><text x="330" y="80" text-anchor="middle">Metrics</text></g>
+              <g class="hww-node" data-signal="logs"><rect x="290" y="169" width="80" height="32" rx="16"/><text x="330" y="190" text-anchor="middle">Logs</text></g>
+              <g class="hww-node" data-signal="events"><rect x="160" y="214" width="80" height="32" rx="16"/><text x="200" y="235" text-anchor="middle">Events</text></g>
+              <g class="hww-node" data-signal="profiles"><rect x="30" y="169" width="80" height="32" rx="16"/><text x="70" y="190" text-anchor="middle">Profiles</text></g>
+              <g class="hww-node" data-signal="baggage"><rect x="20" y="59" width="100" height="32" rx="16"/><text x="70" y="80" text-anchor="middle">Baggage</text></g>
+            </svg>
+            <div class="hww-chips" id="signalChips" role="group" aria-label="Choose a signal type" hidden>
+              <button type="button" class="chip-btn" data-signal="traces" aria-pressed="false">Traces</button>
+              <button type="button" class="chip-btn" data-signal="metrics" aria-pressed="false">Metrics</button>
+              <button type="button" class="chip-btn" data-signal="logs" aria-pressed="false">Logs</button>
+              <button type="button" class="chip-btn" data-signal="events" aria-pressed="false">Events</button>
+              <button type="button" class="chip-btn" data-signal="profiles" aria-pressed="false">Profiles</button>
+              <button type="button" class="chip-btn" data-signal="baggage" aria-pressed="false">Baggage / context</button>
+            </div>
+            <p id="signalInsight" class="hww-insight" aria-live="polite">Signals link to datasets, owners, business SLA, lineage impact, business service mapping, AI and tool activity, and sensitive-data context.</p>
+            <ul class="hww-signal-list" id="signalList">
+              <li data-signal="traces"><strong>Traces</strong> connect end-to-end execution across services, pipelines and AI flows, with lineage impact and owner routing.</li>
+              <li data-signal="metrics"><strong>Metrics</strong> track saturation, lag, quality score and business SLA status for fast operational decisions.</li>
+              <li data-signal="logs"><strong>Logs</strong> add diagnostic detail linked to datasets, jobs and security evidence requirements.</li>
+              <li data-signal="events"><strong>Events</strong> capture key state changes such as freshness breaches, schema drift and access-policy triggers.</li>
+              <li data-signal="profiles"><strong>Profiles</strong> expose runtime cost and performance hotspots in collectors, agents and upstream compute jobs.</li>
+              <li data-signal="baggage"><strong>Baggage / context</strong> carries tenant, data product context, owner and sensitivity tags for correlation.</li>
+            </ul>
+          </article>
+
+          <article class="panel hww-panel reveal">
+            <h3>2. Collector pipeline</h3>
+            <div class="hww-flow">
+              <div class="hww-stage">
+                <h4>Receivers</h4>
+                <p>OTLP · Prometheus · Fluent Forward · Kafka · CloudWatch · APIs · data-quality probes</p>
+              </div>
+              <div class="hww-arrow" aria-hidden="true">→</div>
+              <div class="hww-stage">
+                <h4>Processors</h4>
+                <p>Batch · Memory limiter · Resource detection · Attributes · Transform · Filter · Tail sampling · DataObs enrichment</p>
+              </div>
+              <div class="hww-arrow" aria-hidden="true">→</div>
+              <div class="hww-stage">
+                <h4>Exporters</h4>
+                <p>Elastic · OpenSearch · Grafana · Datadog · CloudWatch · SIEM · Debug/file</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel hww-panel reveal">
+            <h3>3. Deployment patterns</h3>
+            <div class="hww-tabs" role="tablist" aria-label="Collector deployment patterns" data-tabs="deploy" hidden></div>
+            <div class="hww-tabpanels" data-tabpanels="deploy">
+              <div class="hww-tabpanel" data-label="Agent">
+                <h4>Agent pattern</h4>
+                <p>Workload or host, to a local collector, to the backend. Suits cases where low-latency local collection is needed close to the workload.</p>
+                <svg class="hww-svg hww-svg-short" viewBox="0 0 400 70" role="img" aria-labelledby="dep1-t dep1-d">
+                  <title id="dep1-t">Agent pattern</title>
+                  <desc id="dep1-d">Three boxes in a row: workload or host, local collector agent, observability backend, joined by arrows.</desc>
+                  <rect class="hww-box" x="5" y="15" width="105" height="40" rx="8"/><text x="57" y="39" text-anchor="middle">Workload / host</text>
+                  <rect class="hww-box" x="148" y="15" width="105" height="40" rx="8"/><text x="200" y="35" text-anchor="middle">Local collector</text><text x="200" y="48" text-anchor="middle">agent</text>
+                  <rect class="hww-box" x="290" y="15" width="105" height="40" rx="8"/><text x="342" y="35" text-anchor="middle">Observability</text><text x="342" y="48" text-anchor="middle">backend</text>
+                  <path class="hww-line" d="M110 35h38M253 35h37"/>
+                </svg>
+              </div>
+              <div class="hww-tabpanel" data-label="Gateway">
+                <h4>Gateway pattern</h4>
+                <p>Apps and services send to a central collector gateway, which routes to multiple backends. It gives shared platforms central policy and routing.</p>
+                <svg class="hww-svg hww-svg-short" viewBox="0 0 400 70" role="img" aria-labelledby="dep2-t dep2-d">
+                  <title id="dep2-t">Gateway pattern</title>
+                  <desc id="dep2-d">Three boxes in a row: apps and services, central collector gateway, and backends such as Elastic, OpenSearch, Grafana and SIEM.</desc>
+                  <rect class="hww-box" x="5" y="15" width="105" height="40" rx="8"/><text x="57" y="39" text-anchor="middle">Apps / services</text>
+                  <rect class="hww-box" x="148" y="15" width="105" height="40" rx="8"/><text x="200" y="35" text-anchor="middle">Central collector</text><text x="200" y="48" text-anchor="middle">gateway</text>
+                  <rect class="hww-box" x="290" y="15" width="105" height="40" rx="8"/><text x="342" y="35" text-anchor="middle">Elastic · OpenSearch</text><text x="342" y="48" text-anchor="middle">Grafana · SIEM</text>
+                  <path class="hww-line" d="M110 35h38M253 35h37"/>
+                </svg>
+              </div>
+              <div class="hww-tabpanel" data-label="Agent → Gateway">
+                <h4>Agent → Gateway pattern</h4>
+                <p>Node agents send to a regional gateway, which routes to Elastic, OpenSearch, Grafana or a SIEM. The agent stays close to the workload while the gateway centralises controls. This often suits larger estates.</p>
+                <svg class="hww-svg hww-svg-short" viewBox="0 0 400 70" role="img" aria-labelledby="dep3-t dep3-d">
+                  <title id="dep3-t">Agent to gateway pattern</title>
+                  <desc id="dep3-d">Three boxes in a row: node agents, regional gateway, and backends such as Elastic, OpenSearch, Grafana and SIEM.</desc>
+                  <rect class="hww-box" x="5" y="15" width="105" height="40" rx="8"/><text x="57" y="39" text-anchor="middle">Node agents</text>
+                  <rect class="hww-box" x="148" y="15" width="105" height="40" rx="8"/><text x="200" y="39" text-anchor="middle">Regional gateway</text>
+                  <rect class="hww-box" x="290" y="15" width="105" height="40" rx="8"/><text x="342" y="35" text-anchor="middle">Elastic · OpenSearch</text><text x="342" y="48" text-anchor="middle">Grafana · SIEM</text>
+                  <path class="hww-line" d="M110 35h38M253 35h37"/>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel hww-panel reveal">
+            <h3>4. DataObs enrichment</h3>
+            <p class="hww-insight">Example values, for illustration only.</p>
+            <div class="hww-flow">
+              <div class="hww-stage">
+                <h4>Raw telemetry</h4>
+                <ul class="hww-code">
+                  <li>service.name</li><li>trace_id</li><li>duration_ms</li><li>error=true</li><li>dataset=orders_hourly</li>
+                </ul>
+              </div>
+              <div class="hww-arrow" aria-hidden="true">→</div>
+              <div class="hww-stage hww-stage-hi">
+                <h4>DataObs enrichment layer</h4>
+                <ul class="hww-code">
+                  <li>data_product=orders</li><li>owner=data-platform</li><li>sla=60m</li><li>freshness_lag=124m</li><li>lineage_impact=4 dashboards</li><li>sensitive_data=true</li><li>business_service=payments</li><li>ai_agent=enabled</li><li>mcp_tool=customer_lookup</li>
+                </ul>
+              </div>
+              <div class="hww-arrow" aria-hidden="true">→</div>
+              <div class="hww-stage">
+                <h4>Actionable event</h4>
+                <p>orders_hourly freshness breach impacts the payments dashboard and an AI forecasting workflow. Owner: data-platform. Recommended action: check the upstream Glue job and schema drift.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="note reveal">These diagrams are simplified reference patterns. The actual design depends on your platform, security controls, telemetry volume and existing observability tools.</p>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="container-wide">
+        <div class="section-head reveal">
+          <h2>Reference architecture for connected observability</h2>
+          <p>Following the OpenTelemetry guide, this view shows how those patterns are put to work across reliability, security, AI activity and business outcomes. Choose a focus to see which layers it uses.</p>
+        </div>
+        <div class="hww-arch reveal">
+          <ol class="hww-layers" id="archLayers">
+            <li data-layer="0"><strong>Layer 1:</strong> Signal sources</li>
+            <li data-layer="1"><strong>Layer 2:</strong> Collection</li>
+            <li data-layer="2"><strong>Layer 3:</strong> DataObs intelligence layer</li>
+            <li data-layer="3"><strong>Layer 4:</strong> Observability platforms</li>
+            <li data-layer="4"><strong>Layer 5:</strong> Action</li>
+          </ol>
+          <div>
+            <div class="hww-tabs" role="tablist" aria-label="Architecture focus" data-tabs="arch" hidden></div>
+            <div class="hww-tabpanels" data-tabpanels="arch">
+              <div class="hww-tabpanel panel" data-label="Data reliability" data-layers="0,2,4">
+                <h3>Data reliability</h3>
+                <p>Prioritise freshness, quality and schema integrity, tied to ownership and SLA.</p>
+                <p><strong>Layers used:</strong> 1, 3, 5.</p>
+                <p><strong>Example events:</strong> freshness_miss · schema_drift · quality_drop</p>
+                <p><strong>Recommended actions:</strong> Targeted alert · Owner routing · Quality runbook</p>
+              </div>
+              <div class="hww-tabpanel panel" data-label="Pipeline reliability" data-layers="0,1,4">
+                <h3>Pipeline reliability</h3>
+                <p>Track retries, lag and job failures with lineage and business context.</p>
+                <p><strong>Layers used:</strong> 1, 2, 5.</p>
+                <p><strong>Example events:</strong> airflow_retry_storm · kafka_lag · dbt_failure</p>
+                <p><strong>Recommended actions:</strong> Incident routing · Backlog issue · Pipeline dashboard</p>
+              </div>
+              <div class="hww-tabpanel panel" data-label="AI activity" data-layers="0,2,3">
+                <h3>AI activity</h3>
+                <p>Observe agent and MCP tool data movement, token spikes and policy boundaries.</p>
+                <p><strong>Layers used:</strong> 1, 3, 4.</p>
+                <p><strong>Example events:</strong> agent_token_spike · rag_latency_jump · mcp_tool_access</p>
+                <p><strong>Recommended actions:</strong> Access review · Prompt/runbook update · Security signal</p>
+              </div>
+              <div class="hww-tabpanel panel" data-label="Security &amp; compliance" data-layers="1,2,3">
+                <h3>Security &amp; compliance</h3>
+                <p>Correlate sensitive-data access with user, service and evidence workflow.</p>
+                <p><strong>Layers used:</strong> 2, 3, 4.</p>
+                <p><strong>Example events:</strong> pii_access · privilege_jump · policy_violation</p>
+                <p><strong>Recommended actions:</strong> SIEM case · Evidence pack · Compliance dashboard</p>
+              </div>
+              <div class="hww-tabpanel panel" data-label="Business impact" data-layers="2,3,4">
+                <h3>Business impact</h3>
+                <p>Map technical telemetry to service health and reporting commitments.</p>
+                <p><strong>Layers used:</strong> 3, 4, 5.</p>
+                <p><strong>Example events:</strong> orders_sla_risk · finance_feed_delay · dashboard_staleness</p>
+                <p><strong>Recommended actions:</strong> Exec view · Priority escalation · Change freeze</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="platform">
+      <div class="container-wide">
+        <div class="section-head reveal">
+          <h2>What connected observability looks like in practice</h2>
+          <p>Telemetry about a dataset's health is joined to who owns it, what depends on it and which business service it supports. Using the example above, one alert then carries everything the on-call person needs.</p>
+        </div>
+        <div class="steps">
+          <article class="step reveal">
+            <small>Signal</small>
+            <h3>Data product health</h3>
+            <p>A freshness check on orders_hourly reports lag beyond its 60-minute SLA.</p>
+          </article>
+          <article class="step reveal">
+            <small>Context</small>
+            <h3>Freshness status with ownership</h3>
+            <p>Enrichment adds the owner, the dashboards that depend on the dataset, and the business service it supports.</p>
+          </article>
+          <article class="step reveal">
+            <small>Action</small>
+            <h3>One routed event</h3>
+            <p>The event goes to the owning team with a suggested first check, instead of several unconnected alerts.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="accelerators">
+      <div class="container-wide">
+        <div class="section-head reveal">
+          <span class="eyebrow">Open source · Free to deploy · Managed option available</span>
+          <h2>DPE: a free, open-source data platform framework</h2>
+          <p>DPE (Data Platform Engineering) is a free, open-source framework for building observable data platforms from day one. Deploy it yourself using the public accelerators, or engage DataObs to deploy and configure it in your environment.</p>
+        </div>
+        <div class="offering-grid">
+          <article class="offering-card reveal">
+            <h3>Self-deploy (free)</h3>
+            <p>Clone the repository, follow the guides, and deploy on AWS or your chosen cloud. Community support is through GitHub.</p>
+          </article>
+          <article class="offering-card reveal">
+            <h3>Managed deploy (paid)</h3>
+            <p>DataObs configures, deploys and hands over DPE in your environment, with observability wired in from day one.</p>
+          </article>
+        </div>
+        <h3 class="hww-sub reveal">How a DPE deployment proceeds</h3>
+        <ol class="hww-dpe reveal">
+          <li>Choose cloud (AWS · GCP · Azure)</li>
+          <li>Choose components (Kafka, SQL, object storage, Spark)</li>
+          <li>Generate IaC blueprint</li>
+          <li>Deploy platform baseline</li>
+          <li>Attach observability profile</li>
+        </ol>
+        <div class="hero-actions reveal">
+          <a class="btn btn-secondary" href="https://github.com/Jagadeeshck/DataObs" target="_blank" rel="noopener">View DPE on GitHub</a>
+          <a class="btn btn-primary" href="/contact/">Get it deployed for you</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="technologies">
+      <div class="container-wide">
+        <div class="section-head reveal">
+          <h2>Technologies we work with</h2>
+          <p>Names of tools and platforms we work with, listed as text. Their owners are not affiliated with DataObs.</p>
+        </div>
+        <div class="hww-tech reveal">
+          <div><h3>Cloud</h3><ul class="hww-pills"><li>AWS</li><li>Azure</li><li>GCP</li></ul></div>
+          <div><h3>Data</h3><ul class="hww-pills"><li>S3</li><li>Glue</li><li>EMR</li><li>Athena</li><li>Redshift</li><li>Kafka</li><li>Spark</li><li>dbt</li><li>Airflow</li><li>PostgreSQL</li><li>MySQL</li></ul></div>
+          <div><h3>Observability</h3><ul class="hww-pills"><li>OpenTelemetry</li><li>Elastic</li><li>OpenSearch</li><li>Grafana</li><li>Datadog</li><li>CloudWatch</li><li>Prometheus</li></ul></div>
+          <div><h3>Security &amp; workflow</h3><ul class="hww-pills"><li>SIEM</li><li>ServiceNow</li><li>PagerDuty</li><li>Slack</li><li>Jira</li></ul></div>
+          <div><h3>AI</h3><ul class="hww-pills"><li>LLM apps</li><li>AI agents</li><li>MCP tools</li><li>RAG pipelines</li><li>Feature stores</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container-wide">
+        <div class="section-head reveal">
+          <h2>Founder-led, implementation-first</h2>
+          <p>DataObs is a founder-led specialist consultancy built from hands-on platform engineering experience. That includes 6 years of Elasticsearch and OpenSearch specialisation, team leadership at enterprise scale, and AWS-native data platform delivery across Elastic, OpenSearch, AWS, SAS platforms, cloud migrations, infrastructure automation, SIEM and enterprise data operations.</p>
+          <p>Based in Edinburgh, Scotland. Available for remote contracts and engagements across the UK and Europe.</p>
+        </div>
+        <ul class="split-list reveal">
+          <li>Hands-on engineering</li>
+          <li>Architecture not tied to a single vendor</li>
+          <li>Practical delivery</li>
+          <li>Operable handover</li>
+          <li>Open-source tooling and private delivery patterns</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="container reveal">
+        <div class="cta">
+          <div>
+            <h2 style="font-size: var(--text-xl);">Talk to us about your platform</h2>
+            <p>Tell us what you run today and what you want to improve. We will reply to discuss scope.</p>
+          </div>
+          <a class="btn btn-primary" href="/contact/">Start a conversation</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container-wide footer-inner">
+      <div>DataObs: Elasticsearch-native data observability, with Elasticsearch and observability consultancy.</div>
+      <nav aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/product/">Product</a>
+        <a href="/elasticsearch-consultancy/">Elasticsearch</a>
+        <a href="/observability-consultancy/">Observability</a>
+        <a href="/services/">Services</a>
+        <a href="/contact/">Contact</a>
+        <a href="/how-we-work/">How we work</a>
+        <a href="/agentguard/">AgentGuard</a>
+        <a href="/otel-config-generator/">OTel config generator</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="https://github.com/Jagadeeshck/DataObs" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/assets/site.js"></script>
+  <script src="/assets/pages/how-we-work.js"></script>
+</body>
+</html>
